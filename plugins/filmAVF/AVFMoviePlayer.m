@@ -305,14 +305,38 @@
 {
   AVAssetTrack *videoTrack = [[self.asset tracksWithMediaType:
                                AVMediaTypeVideo] objectAtIndex:0];
-  return videoTrack == nil ? 0 : videoTrack.naturalSize.width;
+  if(videoTrack == nil) {
+    return 0;
+  }
+
+  NSArray *descriptions = videoTrack.formatDescriptions;
+  if (descriptions != nil && descriptions.count > 0) {
+    CMVideoFormatDescriptionRef desc =
+      (__bridge CMVideoFormatDescriptionRef)descriptions.firstObject;
+
+    CMVideoDimensions dims = CMVideoFormatDescriptionGetDimensions(desc);
+    return dims.width;
+  }
+  return videoTrack.naturalSize.width;
 }
 
 - (int)height
 {
   AVAssetTrack *videoTrack = [[self.asset tracksWithMediaType:
                                AVMediaTypeVideo] objectAtIndex:0];
-  return videoTrack == nil ? 0: videoTrack.naturalSize.height;
+  if(videoTrack == nil) {
+    return 0;
+  }
+
+  NSArray *descriptions = videoTrack.formatDescriptions;
+  if (descriptions != nil && descriptions.count > 0) {
+    CMVideoFormatDescriptionRef desc =
+      (__bridge CMVideoFormatDescriptionRef)descriptions.firstObject;
+
+    CMVideoDimensions dims = CMVideoFormatDescriptionGetDimensions(desc);
+    return dims.height;
+  }
+  return videoTrack.naturalSize.height;
 }
 
 - (float)frameRate
