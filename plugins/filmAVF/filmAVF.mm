@@ -145,6 +145,10 @@ pixBlock* filmAVF::getFrame(void)
   // lock buffer
   CVPixelBufferLockBaseAddress(imageBuffer, kCVPixelBufferLock_ReadOnly);
 
+  m_image.image.xsize = CVPixelBufferGetWidth(imageBuffer);
+  m_image.image.ysize = CVPixelBufferGetHeight(imageBuffer);
+  m_image.image.reallocate();
+
   // copy pixels
   uint8_t *src = (uint8_t *)CVPixelBufferGetBaseAddress(imageBuffer);
   uint8_t *dest = m_image.image.data;
