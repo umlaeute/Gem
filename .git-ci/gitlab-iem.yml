@@ -161,7 +161,6 @@ stages:
     - *script_zsh_compat
     - tools/systeminfo.sh || true
     - date
-    - env | grep BREW
     # cleanup brew (tart is broken)
     - brew --version || true
     - brew uninstall -f android-ndk android-sdk temurin8 libimobiledevice ideviceinstaller ios-deploy fastlane libusb libusbmuxd || true
