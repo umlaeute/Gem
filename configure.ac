@@ -859,16 +859,19 @@ Configuration:
      default font        : ${default_font}
 ])
 
-AS_IF([test "${have_glfw3}" = "yes"], [have_glfw3window="yes"], [have_glfw3window="no"])
-AS_IF([test "${no_glx}" != "yes"], [have_glxwindow="yes"], [have_glxwindow="no"])
-AS_IF([test "${no_glut}" != "yes"], [have_glutwindow="yes"], [have_glutwindow="no"])
-AS_IF([test "${MACOSX}" = "yes"], [have_cocoawindow="yes"], [have_cocoawindow="no"])
-AS_IF([test "${MACOSX}" = "yes"], [have_macoswindow="yes"], [have_macoswindow="no"])
-AS_IF([test "${have_carbon_framework}${have_quicktime_framework}" = "yesyes"], [have_macwindow="yes"], [have_macwindow="no"])
-AS_IF([test "${WINDOWS}" = "yes"], [have_w32window="yes"], [have_w32window="no"])
-AS_IF([test "${have_sdl}" = "yes"], [have_sdlwindow="yes"], [have_sdlwindow="no"])
-AS_IF([test "${have_sdl2}" = "yes"], [have_sdl2window="yes"], [have_sdl2window="no"])
-AS_IF([test "${have_glfw}" = "yes"], [have_glfwwindow="yes"], [have_glfwwindow="no"])
+supported_windows=""
+AS_IF([test "${have_glfw3}" = "yes"], [have_glfw3window="yes"; supported_windows="${supported_windows}:gemglfw3window"], [have_glfw3window="no"])
+AS_IF([test "${no_glx}" != "yes"], [have_glxwindow="yes"; supported_windows="${supported_windows}:gemglxwindow"], [have_glxwindow="no"])
+AS_IF([test "${no_glut}" != "yes"], [have_glutwindow="yes"; supported_windows="${supported_windows}:gemglutwindow"], [have_glutwindow="no"])
+AS_IF([test "${MACOSX}" = "yes"], [have_cocoawindow="yes"; supported_windows="${supported_windows}:gemcocoawindow"], [have_cocoawindow="no"])
+AS_IF([test "${MACOSX}" = "yes"], [have_macoswindow="yes"; supported_windows="${supported_windows}:gemmacoswindow"], [have_macoswindow="no"])
+AS_IF([test "${have_carbon_framework}${have_quicktime_framework}" = "yesyes"], [have_macwindow="yes"; supported_windows="${supported_windows}:gemmacwindow"], [have_macwindow="no"])
+AS_IF([test "${WINDOWS}" = "yes"], [have_w32window="yes"; supported_windows="${supported_windows}:gemw32window"], [have_w32window="no"])
+AS_IF([test "${have_sdl}" = "yes"], [have_sdlwindow="yes"; supported_windows="${supported_windows}:gemsdlwindow"], [have_sdlwindow="no"])
+AS_IF([test "${have_sdl2}" = "yes"], [have_sdl2window="yes"; supported_windows="${supported_windows}:gemsdl2window"], [have_sdl2window="no"])
+AS_IF([test "${have_glfw}" = "yes"], [have_glfwwindow="yes"; supported_windows="${supported_windows}:gemglfwwindow"], [have_glfwwindow="no"])
+supported_windows="${supported_windows}:"
+
 
 AC_MSG_RESULT([
 WINDOWING:
@@ -952,5 +955,12 @@ AS_IF([test "$no_gl" = "yes"], [
 AS_IF([test "$no_glu" = "yes" && test "$no_agl" = "yes"], [
  AS_IF([test "$with_GLU" != "no"],[AC_MSG_ERROR([GLU (headers) not found! you need openGL Utility Library!!!])])
 ])
+
+AS_CASE(["${supported_windows}"],
+  [*:"${GEM_DEFAULT_WINDOW}":*], [],
+  [
+   AC_MSG_WARN([it seems the default window backend '${GEM_DEFAULT_WINDOW}' is not supported!])
+  ])
+
 
 AC_MSG_RESULT([Now run make ...])
