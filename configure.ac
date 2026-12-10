@@ -874,10 +874,11 @@ WINDOWING:
   use GLUT               : ${have_glutwindow}
   use COCOA              : ${have_cocoawindow}
   use MACOS              : ${have_macoswindow}
-  use MAC (legacy)       : ${have_macwindow}
   use W32                : ${have_w32window}
-  use SDL (legacy)       : ${have_sdlwindow}
   use SDL2               : ${have_sdl2window}
+
+  use MAC (legacy)       : ${have_macwindow}
+  use SDL (legacy)       : ${have_sdlwindow}
   use GLFW (legacy)      : ${have_glfwwindow}
 
   default window         : ${GEM_DEFAULT_WINDOW}
