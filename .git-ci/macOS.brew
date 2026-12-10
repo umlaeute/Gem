@@ -19,7 +19,7 @@ brew "iem/fatbrew/glfw"
 #brew "jpeg"
 #brew "libtiff"
 brew "iem/fatbrew/jpeg"
-brew "iem/fatbrew/libtiff"
+#brew "iem/fatbrew/libtiff"
 #brew "imagemagick"
 ## IIRC, these are sub-dependencies of 'imagemagick'
 #brew "llvm"
