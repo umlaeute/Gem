@@ -162,10 +162,12 @@ stages:
     - tools/systeminfo.sh || true
     - date
     # cleanup brew (tart is broken)
+    - brew --version || true
     - brew uninstall -f android-ndk android-sdk temurin8 libimobiledevice ideviceinstaller ios-deploy fastlane libusb libusbmuxd || true
     - brew unlink libpng || true
     - brew list --full-name || true
     - brew update || true
+    - brew --version || true
     # make sure we have a good gitlab runner
     - mkdir -p /usr/local/bin/
     - |
@@ -211,7 +213,9 @@ stages:
     - which automake || brew install automake || true
     - which -s libtoolize || which -s glibtoolize || brew install libtool || true
     # install the real stuff
+    - brew trust || true
     - brew bundle --no-upgrade --file=.git-ci/macOS.brew || true
+    - brew trust || true
     - brew list --full-name || true
     - libtoolize --version || glibtoolize --version || brew install libtool || true
     # older versions of assimp are broken with clang>=14
