@@ -824,10 +824,13 @@ AS_IF([test "${have_decklink}" = "local"], [have_DeckLink="YES (local)"])
 AS_IF([test "${with_NDI}" = "local"], [have_ndi="YES (local)"])
 # TODO: have_ds
 
+AS_IF([test -z "${GEM_TARGETS}"], [build_objects="(all)"], [build_objects="${GEM_TARGETS}"])
+AS_IF([test -z "${GEM_DEFAULT_FONT}"], [default_font="(default)"], [default_font="${GEM_DEFAULT_FONT}"])
+
 AC_MSG_RESULT([
 Result:
   Target                 : Gem.${EXT}
-  Objects                : ${GEM_TARGETS}
+  Objects                : ${build_objects}
 
 Configuration:
   Compiler               : ${CXX}
@@ -853,7 +856,7 @@ Configuration:
  used optional libraries:
 
   font-rendering         : ${have_font}
-     default font        : ${GEM_DEFAULT_FONT}
+     default font        : ${default_font}
 ])
 
 AS_IF([test "${have_glfw3}" = "yes"], [have_glfw3window="yes"], [have_glfw3window="no"])
