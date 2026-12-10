@@ -828,7 +828,6 @@ AC_MSG_RESULT([
 Result:
   Target                 : Gem.${EXT}
   Objects                : ${GEM_TARGETS}
-  default window         : ${GEM_DEFAULT_WINDOW}
 
 Configuration:
   Compiler               : ${CXX}
@@ -855,6 +854,33 @@ Configuration:
 
   font-rendering         : ${have_font}
      default font        : ${GEM_DEFAULT_FONT}
+])
+
+AS_IF([test "${have_glfw3}" = "yes"], [have_glfw3window="yes"], [have_glfw3window="no"])
+AS_IF([test "${no_glx}" != "yes"], [have_glxwindow="yes"], [have_glxwindow="no"])
+AS_IF([test "${no_glut}" != "yes"], [have_glutwindow="yes"], [have_glutwindow="no"])
+AS_IF([test "${MACOSX}" = "yes"], [have_cocoawindow="yes"], [have_cocoawindow="no"])
+AS_IF([test "${MACOSX}" = "yes"], [have_macoswindow="yes"], [have_macoswindow="no"])
+AS_IF([test "${have_carbon_framework}${have_quicktime_framework}" = "yesyes"], [have_macwindow="yes"], [have_macwindow="no"])
+AS_IF([test "${WINDOWS}" = "yes"], [have_w32window="yes"], [have_w32window="no"])
+AS_IF([test "${have_sdl}" = "yes"], [have_sdlwindow="yes"], [have_sdlwindow="no"])
+AS_IF([test "${have_sdl2}" = "yes"], [have_sdl2window="yes"], [have_sdl2window="no"])
+AS_IF([test "${have_glfw}" = "yes"], [have_glfwwindow="yes"], [have_glfwwindow="no"])
+
+AC_MSG_RESULT([
+WINDOWING:
+  use GLFW3              : ${have_glfw3window}
+  use GLX                : ${have_glxwindow}
+  use GLUT               : ${have_glutwindow}
+  use COCOA              : ${have_cocoawindow}
+  use MACOS              : ${have_macoswindow}
+  use MAC (legacy)       : ${have_macwindow}
+  use W32                : ${have_w32window}
+  use SDL (legacy)       : ${have_sdlwindow}
+  use SDL2               : ${have_sdl2window}
+  use GLFW (legacy)      : ${have_glfwwindow}
+
+  default window         : ${GEM_DEFAULT_WINDOW}
 ])
 AS_IF([test "$enable_plugins" != "no" ], [
  AC_MSG_RESULT([
