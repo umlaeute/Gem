@@ -318,6 +318,7 @@ AC_DEFINE([GLEW_BUILD], [1], [Define to 1 if using the built-in glew])
 
 GEM_CHECK_LIB([sdl], [SDL],[SDL.h], [SDL_Quit],,,,[SDL windowing])
 GEM_CHECK_LIB([sdl2], [SDL2],[SDL_log.h], [SDL_Quit],,,,[SDL2 windowing])
+GEM_CHECK_LIB([sdl3], [SDL3],[SDL_log.h], [SDL_Quit],,,,[SDL2 windowing])
 
 ## use GLFW windowing framework
 GEM_CHECK_LIB([libglfw], [glfw],[GL/glfw.h], [glfwInit],,,,[GLFW2 windowing])
@@ -869,6 +870,7 @@ AS_IF([test "${have_carbon_framework}${have_quicktime_framework}" = "yesyes"], [
 AS_IF([test "${WINDOWS}" = "yes"], [have_w32window="yes"; supported_windows="${supported_windows}:gemw32window"], [have_w32window="no"])
 AS_IF([test "${have_sdl}" = "yes"], [have_sdlwindow="yes"; supported_windows="${supported_windows}:gemsdlwindow"], [have_sdlwindow="no"])
 AS_IF([test "${have_sdl2}" = "yes"], [have_sdl2window="yes"; supported_windows="${supported_windows}:gemsdl2window"], [have_sdl2window="no"])
+AS_IF([test "${have_sdl3}" = "yes"], [have_sdl3window="yes"; supported_windows="${supported_windows}:gemsdl3window"], [have_sdl3window="no"])
 AS_IF([test "${have_glfw}" = "yes"], [have_glfwwindow="yes"; supported_windows="${supported_windows}:gemglfwwindow"], [have_glfwwindow="no"])
 supported_windows="${supported_windows}:"
 
@@ -881,10 +883,11 @@ WINDOWING:
   use COCOA              : ${have_cocoawindow}
   use MACOS              : ${have_macoswindow}
   use W32                : ${have_w32window}
-  use SDL2               : ${have_sdl2window}
+  use SDL3               : ${have_sdl3window}
 
   use MAC (legacy)       : ${have_macwindow}
   use SDL (legacy)       : ${have_sdlwindow}
+  use SDL2 (legacy)      : ${have_sdl2window}
   use GLFW (legacy)      : ${have_glfwwindow}
 
   default window         : ${GEM_DEFAULT_WINDOW}
