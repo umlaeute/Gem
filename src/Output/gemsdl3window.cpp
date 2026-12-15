@@ -123,11 +123,10 @@ gemsdl3window :: ~gemsdl3window()
 
 bool gemsdl3window :: makeCurrent(void)
 {
-  if(!m_window) {
+  if(!m_window || !m_context) {
     return false;
   }
-  // ????
-  return(true);
+  return (SDL_GL_MakeCurrent(m_window, m_context));
 }
 
 void gemsdl3window :: swapBuffers(void)
@@ -704,7 +703,7 @@ bool gemsdl3window :: create(void)
     return false;
   }
 
-  if (SDL_GL_MakeCurrent(m_window, m_context)) {
+  if (!SDL_GL_MakeCurrent(m_window, m_context)) {
     error("unable to make OpenGL context current: %s", SDL_GetError());
     destroyMess();
     return false;
