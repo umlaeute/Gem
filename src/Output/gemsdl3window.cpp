@@ -77,9 +77,8 @@ struct autoidmap {
   }
 };
 
-static autoidmap<SDL_TouchID> s_touchId;
-static autoidmap<SDL_FingerID> s_fingerId;
-static autoidmap<SDL_GestureID> s_gestureId;
+static autoidmap<SDL_TouchID> s_touchID;
+static autoidmap<SDL_FingerID> s_fingerID;
 };
 
 /////////////////////////////////////////////////////////
@@ -152,11 +151,11 @@ static std::string key2symbol(SDL_Keycode k)
     s_key2symbol[SDLK_ESCAPE]="Escape";
     s_key2symbol[SDLK_SPACE]="Space";
     s_key2symbol[SDLK_EXCLAIM]="!";
-    s_key2symbol[SDLK_QUOTEDBL]="\"";
+    s_key2symbol[SDLK_DBLAPOSTROPHE]="\"";
     s_key2symbol[SDLK_HASH]="#";
     s_key2symbol[SDLK_DOLLAR]="$";
     s_key2symbol[SDLK_AMPERSAND]="&";
-    s_key2symbol[SDLK_QUOTE]="'";
+    s_key2symbol[SDLK_APOSTROPHE]="'";
     s_key2symbol[SDLK_LEFTPAREN]="(";
     s_key2symbol[SDLK_RIGHTPAREN]=")";
     s_key2symbol[SDLK_ASTERISK]="*";
@@ -187,33 +186,33 @@ static std::string key2symbol(SDL_Keycode k)
     s_key2symbol[SDLK_RIGHTBRACKET]="]";
     s_key2symbol[SDLK_CARET]="^";
     s_key2symbol[SDLK_UNDERSCORE]="_";
-    s_key2symbol[SDLK_BACKQUOTE]="`";
-    s_key2symbol[SDLK_a]="a";
-    s_key2symbol[SDLK_b]="b";
-    s_key2symbol[SDLK_c]="c";
-    s_key2symbol[SDLK_d]="d";
-    s_key2symbol[SDLK_e]="e";
-    s_key2symbol[SDLK_f]="f";
-    s_key2symbol[SDLK_g]="g";
-    s_key2symbol[SDLK_h]="h";
-    s_key2symbol[SDLK_i]="i";
-    s_key2symbol[SDLK_j]="j";
-    s_key2symbol[SDLK_k]="k";
-    s_key2symbol[SDLK_l]="l";
-    s_key2symbol[SDLK_m]="m";
-    s_key2symbol[SDLK_n]="n";
-    s_key2symbol[SDLK_o]="o";
-    s_key2symbol[SDLK_p]="p";
-    s_key2symbol[SDLK_q]="q";
-    s_key2symbol[SDLK_r]="r";
-    s_key2symbol[SDLK_s]="s";
-    s_key2symbol[SDLK_t]="t";
-    s_key2symbol[SDLK_u]="u";
-    s_key2symbol[SDLK_v]="v";
-    s_key2symbol[SDLK_w]="w";
-    s_key2symbol[SDLK_x]="x";
-    s_key2symbol[SDLK_y]="y";
-    s_key2symbol[SDLK_z]="z";
+    s_key2symbol[SDLK_GRAVE]="`";
+    s_key2symbol[SDLK_A]="a";
+    s_key2symbol[SDLK_B]="b";
+    s_key2symbol[SDLK_C]="c";
+    s_key2symbol[SDLK_D]="d";
+    s_key2symbol[SDLK_E]="e";
+    s_key2symbol[SDLK_F]="f";
+    s_key2symbol[SDLK_G]="g";
+    s_key2symbol[SDLK_H]="h";
+    s_key2symbol[SDLK_I]="i";
+    s_key2symbol[SDLK_J]="j";
+    s_key2symbol[SDLK_K]="k";
+    s_key2symbol[SDLK_L]="l";
+    s_key2symbol[SDLK_M]="m";
+    s_key2symbol[SDLK_N]="n";
+    s_key2symbol[SDLK_O]="o";
+    s_key2symbol[SDLK_P]="p";
+    s_key2symbol[SDLK_Q]="q";
+    s_key2symbol[SDLK_R]="r";
+    s_key2symbol[SDLK_S]="s";
+    s_key2symbol[SDLK_T]="t";
+    s_key2symbol[SDLK_U]="u";
+    s_key2symbol[SDLK_V]="v";
+    s_key2symbol[SDLK_W]="w";
+    s_key2symbol[SDLK_X]="x";
+    s_key2symbol[SDLK_Y]="y";
+    s_key2symbol[SDLK_Z]="z";
     s_key2symbol[SDLK_DELETE]="Delete";
 
 
@@ -307,39 +306,36 @@ void gemsdl3window :: dispatch()
     Uint32 winid = 0;
     switch(event.type) {
     default:
+      if (event.type >= SDL_EVENT_WINDOW_FIRST && event.type <= SDL_EVENT_WINDOW_LAST)
+        winid = event.window.windowID;
       break;
-    case SDL_WINDOWEVENT:
-      winid = event.window.windowID;
-      break;
-    case SDL_KEYUP:
-    case SDL_KEYDOWN:
+    case SDL_EVENT_KEY_UP:
+    case SDL_EVENT_KEY_DOWN:
       winid = event.key.windowID;
       break;
-    case SDL_TEXTEDITING:
+    case SDL_EVENT_TEXT_EDITING:
       winid = event.edit.windowID;
       break;
-    case SDL_TEXTINPUT:
+    case SDL_EVENT_TEXT_INPUT:
       winid = event.text.windowID;
       break;
-    case SDL_MOUSEMOTION:
+    case SDL_EVENT_MOUSE_MOTION:
       winid = event.motion.windowID;
       break;
-    case SDL_MOUSEBUTTONUP:
-    case SDL_MOUSEBUTTONDOWN:
+    case SDL_EVENT_MOUSE_BUTTON_UP:
+    case SDL_EVENT_MOUSE_BUTTON_DOWN:
       winid = event.button.windowID;
       break;
-    case SDL_MOUSEWHEEL:
+    case SDL_EVENT_MOUSE_WHEEL:
       winid = event.wheel.windowID;
       break;
-    case SDL_USEREVENT:
+    case SDL_EVENT_USER:
       winid = event.user.windowID;
       break;
-    case SDL_DROPFILE:
-#if SDL_VERSION_ATLEAST(2, 0, 5)
-    case SDL_DROPTEXT:
-    case SDL_DROPBEGIN:
-    case SDL_DROPCOMPLETE:
-#endif
+    case SDL_EVENT_DROP_FILE:
+    case SDL_EVENT_DROP_TEXT:
+    case SDL_EVENT_DROP_BEGIN:
+    case SDL_EVENT_DROP_COMPLETE:
       winid = event.drop.windowID;
     }
     if(winid) {
@@ -384,107 +380,93 @@ void gemsdl3window :: dispatch(SDL_Event&event)
     info(alist);
   }
   break;
-  case SDL_WINDOWEVENT:
-    switch (event.window.event) {
-    case SDL_WINDOWEVENT_SHOWN:
-      info("visible", 1);
-      break;
-    case SDL_WINDOWEVENT_HIDDEN:
-      info("visible", 0);
-      break;
-    case SDL_WINDOWEVENT_EXPOSED:
-      info("window", "exposed");
-      break;
-    case SDL_WINDOWEVENT_MOVED:
-      position(event.window.data1, event.window.data2);
-      break;
-    case SDL_WINDOWEVENT_RESIZED:
-      /* nop: this event always follows the SIZE_CHANGED event */
-      break;
-    case SDL_WINDOWEVENT_SIZE_CHANGED:
-      dimension(event.window.data1, event.window.data2);
-      framebuffersize(event.window.data1, event.window.data2);
-      break;
-    case SDL_WINDOWEVENT_MINIMIZED:
-      info("window", "minimized");
-      break;
-    case SDL_WINDOWEVENT_MAXIMIZED:
-      info("window", "maximized");
-      break;
-    case SDL_WINDOWEVENT_RESTORED:
-      info("window", "restored");
-      break;
-    case SDL_WINDOWEVENT_ENTER:
-      entry(devID, 1); // "mouse" <devID> "entry" 1
-      break;
-    case SDL_WINDOWEVENT_LEAVE:
-      entry(devID, 0); // "mouse" <devID> "entry" 0
-      break;
-    case SDL_WINDOWEVENT_FOCUS_GAINED:
-      info("inputentry", 1);
-      break;
-    case SDL_WINDOWEVENT_FOCUS_LOST:
-      info("inputentry", 0);
-      break;
-    case SDL_WINDOWEVENT_CLOSE:
-      info("window", "close");
-      break;
-#if SDL_VERSION_ATLEAST(2, 0, 5)
-    case SDL_WINDOWEVENT_TAKE_FOCUS:
-      //SDL_Log("Window %d is offered a focus", event.window.windowID);
-      break;
-    case SDL_WINDOWEVENT_HIT_TEST:
-      //SDL_Log("Window %d has a special hit test", event.window.windowID);
-      break;
-#endif
-      break;
-    }
+  case SDL_EVENT_WINDOW_SHOWN:
+    info("visible", 1);
     break;
-  case SDL_KEYUP:
-  case SDL_KEYDOWN:
+  case SDL_EVENT_WINDOW_HIDDEN:
+    info("visible", 0);
+    break;
+  case SDL_EVENT_WINDOW_EXPOSED:
+    info("window", "exposed");
+    break;
+  case SDL_EVENT_WINDOW_MOVED:
+    position(event.window.data1, event.window.data2);
+    break;
+  case SDL_EVENT_WINDOW_RESIZED:
+    /* nop: this event always follows the SIZE_CHANGED event */
+    break;
+  case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
+    dimension(event.window.data1, event.window.data2);
+    framebuffersize(event.window.data1, event.window.data2);
+    break;
+  case SDL_EVENT_WINDOW_MINIMIZED:
+    info("window", "minimized");
+    break;
+  case SDL_EVENT_WINDOW_MAXIMIZED:
+    info("window", "maximized");
+    break;
+  case SDL_EVENT_WINDOW_RESTORED:
+    info("window", "restored");
+    break;
+  case SDL_EVENT_WINDOW_MOUSE_ENTER:
+    entry(devID, 1); // "mouse" <devID> "entry" 1
+    break;
+  case SDL_EVENT_WINDOW_MOUSE_LEAVE:
+    entry(devID, 0); // "mouse" <devID> "entry" 0
+    break;
+  case SDL_EVENT_WINDOW_FOCUS_GAINED:
+    info("inputentry", 1);
+    break;
+  case SDL_EVENT_WINDOW_FOCUS_LOST:
+    info("inputentry", 0);
+    break;
+  case SDL_EVENT_WINDOW_CLOSE_REQUESTED:
+    info("window", "close");
+    break;
+  case SDL_EVENT_WINDOW_HIT_TEST:
+    //SDL_Log("Window %d has a special hit test", event.window.windowID);
+    break;
+  case SDL_EVENT_KEY_UP:
+  case SDL_EVENT_KEY_DOWN:
     /* FIXME: event.key.repeat */
     key
     (
       /* SDL3 dropped event.key.which */
       devID
-      , key2symbol(event.key.keysym.sym)
-      , event.key.keysym.scancode
-      , event.key.state==SDL_PRESSED
+      , key2symbol(event.key.key)
+      , event.key.scancode
+      , event.key.down
     );
     break;
-  case SDL_MOUSEMOTION:
+  case SDL_EVENT_MOUSE_MOTION:
     motion(event.motion.which, event.motion.x, event.motion.y);
     break;
-  case SDL_MOUSEBUTTONUP:
-  case SDL_MOUSEBUTTONDOWN:
+  case SDL_EVENT_MOUSE_BUTTON_UP:
+  case SDL_EVENT_MOUSE_BUTTON_DOWN:
     motion(event.button.which, event.button.x, event.button.y);
     button(event.button.which, event.button.button-SDL_BUTTON_LEFT,
-           event.button.state==SDL_PRESSED);
+           event.button.down);
     break;
-  case SDL_DROPFILE: {
-#if SDL_VERSION_ATLEAST(2, 0, 5)
-    case SDL_DROPTEXT:
-    case SDL_DROPBEGIN:
-    case SDL_DROPCOMPLETE:
-#endif
+  case SDL_EVENT_DROP_FILE: {
+    case SDL_EVENT_DROP_TEXT:
+    case SDL_EVENT_DROP_BEGIN:
+    case SDL_EVENT_DROP_COMPLETE:
       const char*droptype = 0;
       switch(event.type) {
-#if SDL_VERSION_ATLEAST(2, 0, 5)
-      case SDL_DROPTEXT:
+      case SDL_EVENT_DROP_TEXT:
         droptype = "text";
         break;
-      case SDL_DROPBEGIN:
+      case SDL_EVENT_DROP_BEGIN:
         droptype = "begin";
         break;
-      case SDL_DROPCOMPLETE:
+      case SDL_EVENT_DROP_COMPLETE:
         droptype = "end";
         break;
-#endif
       default:
         droptype = "file";
         break;
       }
-      char*dropped = event.drop.file;
+      const char*dropped = event.drop.data;
       std::vector<t_atom>alist;
       t_atom a;
       PUSHATOM_S(alist, a, "drop");
@@ -493,34 +475,33 @@ void gemsdl3window :: dispatch(SDL_Event&event)
         PUSHATOM_S(alist, a, dropped);
       }
       info(alist);
-      SDL_free(dropped);
     }
     break;
-  case SDL_QUIT:
+  case SDL_EVENT_QUIT:
     info("window", "destroy");
     break;
-  case SDL_FINGERDOWN:
-  case SDL_FINGERUP:
-  case SDL_FINGERMOTION: {
+  case SDL_EVENT_FINGER_DOWN:
+  case SDL_EVENT_FINGER_UP:
+  case SDL_EVENT_FINGER_MOTION: {
     std::vector<t_atom>alist;
     t_atom a;
     const char*direction = "unknown";
     switch(event.type) {
-    case SDL_FINGERDOWN:
+    case SDL_EVENT_FINGER_DOWN:
       direction = "down";
       break;
-    case SDL_FINGERUP:
+    case SDL_EVENT_FINGER_UP:
       direction = "up";
       break;
-    case SDL_FINGERMOTION:
+    case SDL_EVENT_FINGER_MOTION:
       direction = "motion";
       break;
     default:
       break;
     }
     PUSHATOM_S(alist, a, "finger");
-    PUSHATOM_F(alist, a, s_touchId[event.tfinger.touchId]);
-    PUSHATOM_F(alist, a, s_fingerId[event.tfinger.fingerId]);
+    PUSHATOM_F(alist, a, s_touchID[event.tfinger.touchID]);
+    PUSHATOM_F(alist, a, s_fingerID[event.tfinger.fingerID]);
     PUSHATOM_S(alist, a, direction);
 
     PUSHATOM_F(alist, a, event.tfinger.x);
@@ -528,47 +509,12 @@ void gemsdl3window :: dispatch(SDL_Event&event)
     PUSHATOM_F(alist, a, event.tfinger.pressure);
     info(alist);
 
-    if(SDL_FINGERMOTION == event.type) {
+    if(SDL_EVENT_FINGER_MOTION == event.type) {
       SETSYMBOL(&alist[3], gensym("relative_motion"));
       SETFLOAT (&alist[4], event.tfinger.dx);
       SETFLOAT (&alist[5], event.tfinger.dy);
       info(alist);
     }
-  }
-  break;
-  case SDL_MULTIGESTURE: {
-    std::vector<t_atom>alist;
-    t_atom a;
-    PUSHATOM_S(alist, a, "gesture");
-    PUSHATOM_F(alist, a, s_touchId[event.mgesture.touchId]);
-    PUSHATOM_F(alist, a, event.mgesture.x);
-    PUSHATOM_F(alist, a, event.mgesture.y);
-    PUSHATOM_F(alist, a, event.mgesture.numFingers);
-    PUSHATOM_F(alist, a, event.mgesture.dTheta);
-    PUSHATOM_F(alist, a, event.mgesture.dDist);
-    info(alist);
-  }
-  break;
-  case SDL_DOLLARGESTURE: {
-    std::vector<t_atom>alist;
-    t_atom a;
-    PUSHATOM_S(alist, a, "usergesture");
-    PUSHATOM_F(alist, a, s_touchId[event.dgesture.touchId]);
-    PUSHATOM_F(alist, a, s_gestureId[event.dgesture.gestureId]);
-    PUSHATOM_F(alist, a, event.dgesture.x);
-    PUSHATOM_F(alist, a, event.dgesture.y);
-    PUSHATOM_F(alist, a, event.dgesture.numFingers);
-    PUSHATOM_F(alist, a, event.dgesture.error);
-    info(alist);
-  }
-  break;
-  case SDL_DOLLARRECORD: {
-    std::vector<t_atom>alist;
-    t_atom a;
-    PUSHATOM_S(alist, a, "usergesture");
-    PUSHATOM_F(alist, a, event.dgesture.touchId);
-    PUSHATOM_F(alist, a, event.dgesture.gestureId);
-    info(alist);
   }
   break;
   }
@@ -655,13 +601,16 @@ void gemsdl3window :: borderMess(bool on)
 {
   m_border = on;
   if(m_window) {
-    SDL_SetWindowBordered(m_window, m_border?SDL_TRUE:SDL_FALSE);
+    SDL_SetWindowBordered(m_window, m_border?true:false);
   }
 }
 void gemsdl3window :: cursorMess(bool state)
 {
   m_cursor=state;
-  SDL_ShowCursor(state?SDL_ENABLE:SDL_DISABLE);
+  if(state)
+    SDL_ShowCursor();
+  else
+    SDL_HideCursor();
 }
 void gemsdl3window :: topmostMess(bool state)
 {
@@ -673,13 +622,14 @@ void gemsdl3window :: grabmouseMess(bool state)
 {
   m_grabmouse = state;
   if(m_window) {
-    SDL_SetWindowGrab(m_window, m_grabmouse?SDL_TRUE:SDL_FALSE);
+    SDL_SetWindowMouseGrab(m_window, state);
   }
 }
 void gemsdl3window :: relativemouseMess(bool state)
 {
   m_relativemouse = state;
-  SDL_SetRelativeMouseMode(m_relativemouse?SDL_TRUE:SDL_FALSE);
+  if(m_window)
+    SDL_SetWindowRelativeMouseMode(m_window, m_relativemouse);
 }
 void gemsdl3window :: opacityMess(float opacity)
 {
@@ -711,7 +661,7 @@ bool gemsdl3window :: create(void)
 
   Uint32 flags = SDL_WINDOW_OPENGL;
   flags |= SDL_WINDOW_RESIZABLE; /* Enable window resizing */
-  flags |= SDL_WINDOW_INPUT_GRABBED;
+  flags |= SDL_WINDOW_MOUSE_GRABBED;
   if(m_fullscreen) {
     flags |= SDL_WINDOW_FULLSCREEN;
   }
@@ -720,11 +670,16 @@ bool gemsdl3window :: create(void)
   }
 
   /* get a SDL surface */
-  m_window = SDL_CreateWindow(
-               m_title.c_str(),
-               m_xoffset, m_yoffset,
-               m_width, m_height,
-               flags );
+  SDL_PropertiesID props = SDL_CreateProperties();
+  SDL_SetStringProperty(props, SDL_PROP_WINDOW_CREATE_TITLE_STRING, m_title.c_str());
+  SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_X_NUMBER, m_xoffset);
+  SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_Y_NUMBER, m_yoffset);
+  SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER, m_width);
+  SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER, m_height);
+  SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_FLAGS_NUMBER, flags);
+
+  m_window = SDL_CreateWindowWithProperties(props);
+  SDL_DestroyProperties(props);
 
   if(!m_window) {
     return false;
@@ -764,7 +719,7 @@ bool gemsdl3window :: create(void)
 
   SDL_DisableScreenSaver();
   SDL_RaiseWindow(m_window);
-  SDL_CaptureMouse(SDL_TRUE);
+  SDL_CaptureMouse(true);
   grabmouseMess(m_grabmouse);
   relativemouseMess(m_relativemouse);
   opacityMess(m_opacity);
@@ -795,7 +750,7 @@ void gemsdl3window :: destroyMess(void)
 {
   if(makeCurrent()) {
     if(m_context) {
-      SDL_GL_DeleteContext(m_context);
+      SDL_GL_DestroyContext(m_context);
     }
     if(s_context == m_context) {
       s_context = 0;

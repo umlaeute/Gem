@@ -14,7 +14,7 @@
 
 /* we don't need intrinsics, and it fails on macOS */
 #define SDL_DISABLE_IMMINTRIN_H 1
-#include <SDL.h>
+#include <SDL3/SDL.h>
 
 /*-----------------------------------------------------------------
   -------------------------------------------------------------------
