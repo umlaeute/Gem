@@ -10,7 +10,7 @@
 ////////////////////////////////////////////////////////
 #include "Gem/GemConfig.h"
 
-#include "gemsdl2window.h"
+#include "gemsdl3window.h"
 #include "Gem/GemGL.h"
 
 #include "RTE/MessageCallbacks.h"
@@ -20,12 +20,12 @@
 
 #include <map>
 
-CPPEXTERN_NEW(gemsdl2window);
+CPPEXTERN_NEW(gemsdl3window);
 
 namespace
 {
 static unsigned int sdl_count = 0;
-static std::map<Uint32, gemsdl2window*>s_windowmap;
+static std::map<Uint32, gemsdl3window*>s_windowmap;
 static SDL_GLContext s_context = 0;
 };
 
@@ -84,13 +84,13 @@ static autoidmap<SDL_GestureID> s_gestureId;
 
 /////////////////////////////////////////////////////////
 //
-// gemsdl2window
+// gemsdl3window
 //
 /////////////////////////////////////////////////////////
 // Constructor
 //
 /////////////////////////////////////////////////////////
-gemsdl2window :: gemsdl2window(void)
+gemsdl3window :: gemsdl3window(void)
   : m_window(0)
   , m_context(0)
   , m_videoFlags(0)
@@ -111,7 +111,7 @@ gemsdl2window :: gemsdl2window(void)
 // Destructor
 //
 /////////////////////////////////////////////////////////
-gemsdl2window :: ~gemsdl2window()
+gemsdl3window :: ~gemsdl3window()
 {
   destroyMess();
 
@@ -122,7 +122,7 @@ gemsdl2window :: ~gemsdl2window()
 }
 
 
-bool gemsdl2window :: makeCurrent(void)
+bool gemsdl3window :: makeCurrent(void)
 {
   if(!m_window) {
     return false;
@@ -131,7 +131,7 @@ bool gemsdl2window :: makeCurrent(void)
   return(true);
 }
 
-void gemsdl2window :: swapBuffers(void)
+void gemsdl3window :: swapBuffers(void)
 {
   if(makeCurrent()) { // FIXME: is this needed?
     SDL_GL_SwapWindow(m_window);
@@ -296,7 +296,7 @@ static std::string key2symbol(SDL_Keycode k)
   return s;
 }
 
-void gemsdl2window :: dispatch()
+void gemsdl3window :: dispatch()
 {
   if(!m_window) {
     return;
@@ -345,7 +345,7 @@ void gemsdl2window :: dispatch()
     if(winid) {
       auto it = s_windowmap.find(winid);
       if (it != s_windowmap.end()) {
-        gemsdl2window*that = it->second;
+        gemsdl3window*that = it->second;
         if(that) {
           that->dispatch(event);
         }
@@ -353,7 +353,7 @@ void gemsdl2window :: dispatch()
     } else {
       /* dispatch to all windows(?) */
       for (auto it = s_windowmap.begin(); it != s_windowmap.end(); ++it) {
-        gemsdl2window*that = it->second;
+        gemsdl3window*that = it->second;
         if(that) {
           that->dispatch(event);
         }
@@ -362,7 +362,7 @@ void gemsdl2window :: dispatch()
   }
 }
 
-void gemsdl2window :: dispatch(SDL_Event&event)
+void gemsdl3window :: dispatch(SDL_Event&event)
 {
 #define PUSHATOM_F(atomlist, tmpatom, value) {        \
     SETFLOAT(&tmpatom, value);                        \
@@ -445,7 +445,7 @@ void gemsdl2window :: dispatch(SDL_Event&event)
     /* FIXME: event.key.repeat */
     key
     (
-      /* SDL2 dropped event.key.which */
+      /* SDL3 dropped event.key.which */
       devID
       , key2symbol(event.key.keysym.sym)
       , event.key.keysym.scancode
@@ -579,7 +579,7 @@ void gemsdl2window :: dispatch(SDL_Event&event)
 // bufferMess
 //
 /////////////////////////////////////////////////////////
-void gemsdl2window :: bufferMess(int buf)
+void gemsdl3window :: bufferMess(int buf)
 {
   switch(buf) {
   case 1:
@@ -599,7 +599,7 @@ void gemsdl2window :: bufferMess(int buf)
 // titleMess
 //
 /////////////////////////////////////////////////////////
-void gemsdl2window :: titleMess(const std::string&s)
+void gemsdl3window :: titleMess(const std::string&s)
 {
   m_title = s;
   if(m_window) {
@@ -610,7 +610,7 @@ void gemsdl2window :: titleMess(const std::string&s)
 // dimensionsMess
 //
 /////////////////////////////////////////////////////////
-void gemsdl2window :: dimensionsMess(unsigned int width,
+void gemsdl3window :: dimensionsMess(unsigned int width,
                                      unsigned int height)
 {
   if (width < 1) {
@@ -628,7 +628,7 @@ void gemsdl2window :: dimensionsMess(unsigned int width,
     SDL_SetWindowSize(m_window, m_width, m_height);
   }
 }
-void gemsdl2window :: offsetMess(int x, int y)
+void gemsdl3window :: offsetMess(int x, int y)
 {
   m_xoffset = x;
   m_yoffset = y;
@@ -640,7 +640,7 @@ void gemsdl2window :: offsetMess(int x, int y)
 // fullscreenMess
 //
 /////////////////////////////////////////////////////////
-void gemsdl2window :: fullscreenMess(int on)
+void gemsdl3window :: fullscreenMess(int on)
 {
   m_fullscreen = on;
   if(!m_window) {
@@ -651,44 +651,44 @@ void gemsdl2window :: fullscreenMess(int on)
     error("fullscreen failed: %s", (errstr&&*errstr)?errstr:"unknown reason");
   }
 }
-void gemsdl2window :: borderMess(bool on)
+void gemsdl3window :: borderMess(bool on)
 {
   m_border = on;
   if(m_window) {
     SDL_SetWindowBordered(m_window, m_border?SDL_TRUE:SDL_FALSE);
   }
 }
-void gemsdl2window :: cursorMess(bool state)
+void gemsdl3window :: cursorMess(bool state)
 {
   m_cursor=state;
   SDL_ShowCursor(state?SDL_ENABLE:SDL_DISABLE);
 }
-void gemsdl2window :: topmostMess(bool state)
+void gemsdl3window :: topmostMess(bool state)
 {
   if(m_window) {
     SDL_RaiseWindow(m_window);
   }
 }
-void gemsdl2window :: grabmouseMess(bool state)
+void gemsdl3window :: grabmouseMess(bool state)
 {
   m_grabmouse = state;
   if(m_window) {
     SDL_SetWindowGrab(m_window, m_grabmouse?SDL_TRUE:SDL_FALSE);
   }
 }
-void gemsdl2window :: relativemouseMess(bool state)
+void gemsdl3window :: relativemouseMess(bool state)
 {
   m_relativemouse = state;
   SDL_SetRelativeMouseMode(m_relativemouse?SDL_TRUE:SDL_FALSE);
 }
-void gemsdl2window :: opacityMess(float opacity)
+void gemsdl3window :: opacityMess(float opacity)
 {
   m_opacity = opacity;
   if(m_window) {
     SDL_SetWindowOpacity(m_window, m_opacity);
   }
 }
-void gemsdl2window :: userGestureMess(t_symbol*, int argc, t_atom*argv)
+void gemsdl3window :: userGestureMess(t_symbol*, int argc, t_atom*argv)
 {
   error("user gesture recording/saving/restoring not implemented");
 }
@@ -697,7 +697,7 @@ void gemsdl2window :: userGestureMess(t_symbol*, int argc, t_atom*argv)
 // createMess
 //
 /////////////////////////////////////////////////////////
-bool gemsdl2window :: create(void)
+bool gemsdl3window :: create(void)
 {
   if(m_window) {
     error("window already made!");
@@ -771,7 +771,7 @@ bool gemsdl2window :: create(void)
   dispatch();
   return true;
 }
-void gemsdl2window :: createMess(const std::string&)
+void gemsdl3window :: createMess(const std::string&)
 {
   create();
 }
@@ -781,7 +781,7 @@ void gemsdl2window :: createMess(const std::string&)
 // destroy window
 //
 /////////////////////////////////////////////////////////
-void gemsdl2window :: destroy(void)
+void gemsdl3window :: destroy(void)
 {
   destroyGemWindow();
   s_windowmap.erase(SDL_GetWindowID(m_window));
@@ -791,7 +791,7 @@ void gemsdl2window :: destroy(void)
   m_window=NULL;
   info("window", "closed");
 }
-void gemsdl2window :: destroyMess(void)
+void gemsdl3window :: destroyMess(void)
 {
   if(makeCurrent()) {
     if(m_context) {
@@ -811,7 +811,7 @@ void gemsdl2window :: destroyMess(void)
 // static member function
 //
 /////////////////////////////////////////////////////////
-void gemsdl2window :: obj_setupCallback(t_class *classPtr)
+void gemsdl3window :: obj_setupCallback(t_class *classPtr)
 {
   CPPEXTERN_MSG1(classPtr, "topmost", topmostMess, bool);
   CPPEXTERN_MSG1(classPtr, "grabmouse", grabmouseMess, bool);

@@ -1,6 +1,6 @@
 #N canvas 674 73 885 613 10;
 #X declare -lib Gem;
-#X text 13 145 [gemsdl2window] uses the SDL2 toolkit (Simple DirectMedia
+#X text 13 145 [gemsdl3window] uses the SDL3 toolkit (Simple DirectMedia
 Layer) to create windows.;
 #X obj 441 515 print unknown.message;
 #X obj 367 515 route bang;
@@ -63,7 +63,7 @@ render-bang;
 #X text 515 400 some random unknown message;
 #X obj 407 425 cnv 15 470 25 empty empty empty 20 12 0 14 -257985 -66577
 0;
-#X text 47 51 [gemsdl2window];
+#X text 47 51 [gemsdl3window];
 #X text 18 79 part of Gem;
 #X obj 38 553 declare -lib Gem;
 #X text 24 529 last updated for Gem-0.94;
@@ -156,7 +156,7 @@ might depend on the actual window toolkit., f 43;
 #X msg 154 171 Shift_L;
 #X msg 154 189 a;
 #X msg 154 207 ä;
-#X text 10 102 values returned by [gemsdl2window];
+#X text 10 102 values returned by [gemsdl3window];
 #X text 244 153 4;
 #X text 244 171 255;
 #X text 244 189 4;
@@ -175,7 +175,7 @@ might depend on the actual window toolkit., f 43;
 #X restore 58 224 pd keyboard;
 #X obj 363 459 cnv 15 100 50 empty empty empty 20 12 0 14 -260097 -66577
 0;
-#X obj 367 472 gemsdl2window;
+#X obj 367 472 gemsdl3window;
 #X text 765 169 (NOT IMPLEMENTED);
 #N canvas 61 86 537 808 specific 0;
 #X obj 85 463 outlet;

@@ -7,8 +7,8 @@
  * ------------------------------------------------------------------
  */
 
-#ifndef _INCLUDE__GEM_OUTPUT_GEMSDL2WINDOW_H_
-#define _INCLUDE__GEM_OUTPUT_GEMSDL2WINDOW_H_
+#ifndef _INCLUDE__GEM_OUTPUT_GEMSDL3WINDOW_H_
+#define _INCLUDE__GEM_OUTPUT_GEMSDL3WINDOW_H_
 
 #include "Base/GemWindow.h"
 
@@ -19,9 +19,9 @@
 /*-----------------------------------------------------------------
   -------------------------------------------------------------------
   CLASS
-  gemsdl2window
+  gemsdl3window
 
-  The window manager (SDL2)
+  The window manager (SDL3)
 
   DESCRIPTION
 
@@ -51,21 +51,21 @@
 
   -----------------------------------------------------------------*/
 
-class GEM_EXPORT gemsdl2window : public GemWindow
+class GEM_EXPORT gemsdl3window : public GemWindow
 {
-  CPPEXTERN_HEADER(gemsdl2window, GemWindow);
+  CPPEXTERN_HEADER(gemsdl3window, GemWindow);
 
 public:
 
   //////////
   // Constructor
-  gemsdl2window(void);
+  gemsdl3window(void);
 
 private:
 
   //////////
   // Destructor
-  virtual ~gemsdl2window(void);
+  virtual ~gemsdl3window(void);
 
   /* rendering */
   void renderMess(void);
