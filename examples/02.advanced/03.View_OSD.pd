@@ -207,7 +207,7 @@
 #X text 632 87 <- should the view affect light position or not;
 #X obj 828 8 declare -lib Gem;
 #X obj 48 204 _gemwin \; 0 \; 0 \; lighting 1;
-#X obj 588 447 text3d \; font ../data/vera.ttf \; text occasinally press RIGHT button;
+#X obj 588 447 text3d \; font ../data/vera.ttf \; text occasionally press RIGHT button;
 #X obj 271 315 text2d \; font ../data/vera.ttf \; text press LEFT button and move mouse;
 #X obj 634 376 t f f;
 #X connect 1 0 10 0;
