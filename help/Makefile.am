@@ -278,6 +278,10 @@ if HAVE_LIB_SDL2
 dist_gemhelp_DATA += gemsdl2window-help.pd
 endif
 
+if HAVE_LIB_SDL3
+dist_gemhelp_DATA += gemsdl3window-help.pd
+endif
+
 
 dist_gemhelp_DATA += \
 	_backendinfo.pd \
